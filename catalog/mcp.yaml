@@ -31,3 +31,11 @@ mcp:
   transport: stdio
   command: npx
   args: [-y, "@playwright/mcp@0.0.85"]
+- name: chrome-devtools
+  category: agentic-app-dev
+  description: "Chrome DevTools for agents: performance traces, network and console inspection, and page automation in a live Chrome."
+  why: "Official ChromeDevTools (60k stars, Apache-2.0); adds perf traces and network/console debugging that Playwright MCP lacks. Pinned to 1.14.0 (1.15.0 is hours old); Google usage statistics turned off."
+  source: https://github.com/ChromeDevTools/chrome-devtools-mcp
+  transport: stdio
+  command: npx
+  args: [-y, chrome-devtools-mcp@1.14.0, --no-usage-statistics]
