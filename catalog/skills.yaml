@@ -97,3 +97,17 @@ skills:
   category: agentic-app-dev
   description: "Guidance for distinctive, intentional UI design: aesthetic direction, typography, and avoiding templated defaults."
   why: "Official Anthropic; covers the frontend half of full-stack apps, which nothing installed addresses. Instruction-only."
+- name: writing-for-agents
+  repo: mattpocock/skills
+  path: skills/productivity/writing-for-agents
+  ref: 321658273cb1d20b76026717d027d505790106d4
+  category: context-engineering
+  description: "Reference for writing anything an agent reads: skills, CLAUDE.md/AGENTS.md, and the pointers that decide when they load."
+  why: "Context-engineering core (context load vs cognitive load, trigger wording); complements skill-creator, which covers testing rather than writing. Instruction-only, audit clean."
+- name: ponytail
+  repo: DietrichGebert/ponytail
+  path: skills/ponytail
+  ref: df9e89941d50419fd5bcf1de41e28097f1db49b2
+  category: agentic-app-dev
+  description: "Lazy-senior-dev mode: smallest complete change, reuse before adding, no speculative abstraction; levels lite/full/ultra."
+  why: "Operationalises your 'simplicity over abstraction, MVP first' rule with concrete checks (grep callers, keep validation, one test for new logic). 203k stars, MIT, single instruction-only file, audit clean. Session-wide once triggered; say 'stop ponytail' to turn off."
