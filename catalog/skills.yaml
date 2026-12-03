@@ -97,3 +97,17 @@ skills:
   category: agentic-app-dev
   description: "Guidance for distinctive, intentional UI design: aesthetic direction, typography, and avoiding templated defaults."
   why: "Official Anthropic; covers the frontend half of full-stack apps, which nothing installed addresses. Instruction-only."
+- name: create-mcp-app
+  repo: modelcontextprotocol/ext-apps
+  path: plugins/mcp-apps/skills/create-mcp-app
+  ref: c5b25431155d72a0a2cb4f45f635e243ad1ea844
+  category: agentic-app-dev
+  description: "Build MCP Apps: an MCP tool paired with a bundled HTML UI resource that renders inside hosts such as Claude Desktop (React or vanilla JS)."
+  why: "Official MCP org (ext-apps SDK, 3.2k stars); adds interactive UIs to the servers mcp-builder makes, which nothing installed covers. Instruction-only, audit clean."
+- name: pydantic
+  repo: pydantic/skills
+  path: skills/pydantic
+  ref: 8d674a16cf5a89c49f40e8502a870f3701b9b5a3
+  category: agentic-app-dev
+  description: "Pydantic v2 modeling: constraints, validators, discriminated unions, generics and serialization, plus when not to use Pydantic."
+  why: "From the Pydantic team (also in Anthropic's plugin marketplace); covers the data layer of the FastAPI/uv/mypy Python stack. Single SKILL.md, audit shows only LOW external-link notes."
