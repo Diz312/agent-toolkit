@@ -12,12 +12,14 @@ dev = [
     "black>=25.1",
     "mypy>=1.15",
     "pre-commit>=4.0",
+    "pydantic>=2.9",
     "pytest>=8.3",
     "pytest-cov>=6.0",
     "pyyaml>=6.0",
     "ruff>=0.9",
     "tomlkit>=0.13",
     "types-pyyaml>=6.0",
+    "websockets>=14.0",
 ]
 
 [tool.uv]
@@ -37,7 +39,12 @@ ignore = ["B023"]  # loop-bound defaults in lambdas are intentional
 
 [tool.mypy]
 strict = true
-files = ["scripts", "local-skills/toolkit-scout/scripts", "tests"]
+files = [
+    "scripts",
+    "local-skills/toolkit-scout/scripts",
+    "local-skills/home-assistant/scripts",
+    "tests",
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
