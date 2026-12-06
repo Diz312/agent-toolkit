@@ -1,0 +1,731 @@
+{
+  "MatchRequest": {
+    "$defs": {
+      "DeviceRef": {
+        "properties": {
+          "manufacturer": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Manufacturer"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Model"
+          },
+          "model_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Model Id"
+          }
+        },
+        "title": "DeviceRef",
+        "type": "object"
+      },
+      "Gamut": {
+        "additionalProperties": false,
+        "properties": {
+          "red": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "title": "Red",
+            "type": "array"
+          },
+          "green": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "title": "Green",
+            "type": "array"
+          },
+          "blue": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "title": "Blue",
+            "type": "array"
+          }
+        },
+        "required": [
+          "red",
+          "green",
+          "blue"
+        ],
+        "title": "Gamut",
+        "type": "object"
+      },
+      "HAFacts": {
+        "properties": {
+          "supported_color_modes": {
+            "items": {
+              "enum": [
+                "onoff",
+                "brightness",
+                "color_temp",
+                "hs",
+                "xy",
+                "rgb",
+                "rgbw",
+                "rgbww",
+                "white"
+              ],
+              "type": "string"
+            },
+            "title": "Supported Color Modes",
+            "type": "array"
+          },
+          "min_color_temp_kelvin": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Min Color Temp Kelvin"
+          },
+          "max_color_temp_kelvin": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Max Color Temp Kelvin"
+          },
+          "integration": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Integration"
+          }
+        },
+        "required": [
+          "supported_color_modes"
+        ],
+        "title": "HAFacts",
+        "type": "object"
+      },
+      "LightInput": {
+        "additionalProperties": false,
+        "properties": {
+          "scene_state": {
+            "additionalProperties": true,
+            "description": "the light's entry in the scene, as stored",
+            "title": "Scene State",
+            "type": "object"
+          },
+          "ha": {
+            "$ref": "#/$defs/HAFacts"
+          },
+          "device": {
+            "$ref": "#/$defs/DeviceRef"
+          },
+          "spec": {
+            "$ref": "#/$defs/LightSpec"
+          }
+        },
+        "required": [
+          "scene_state",
+          "ha",
+          "device",
+          "spec"
+        ],
+        "title": "LightInput",
+        "type": "object"
+      },
+      "LightSpec": {
+        "additionalProperties": false,
+        "description": "Physical specs of one bulb model. Any field may be missing; `run` says which it needs.",
+        "properties": {
+          "gamut": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Sourced_Gamut_"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "white_point": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Sourced_tuple_float__float__"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "xy the bulb emits for full RGB / its colour white"
+          },
+          "max_lumens": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Sourced_float_"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "rated output at full white"
+          },
+          "dimming_gamma": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Sourced_float_"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "output = (brightness/255)^gamma; 1.0 = linear"
+          },
+          "rgb_encoding": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Sourced_Literal__linear____srgb___"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "how the firmware maps rgb/hs values to LED drive"
+          }
+        },
+        "title": "LightSpec",
+        "type": "object"
+      },
+      "Sourced_Gamut_": {
+        "additionalProperties": false,
+        "properties": {
+          "value": {
+            "$ref": "#/$defs/Gamut"
+          },
+          "confidence": {
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ],
+            "title": "Confidence",
+            "type": "string"
+          },
+          "source": {
+            "description": "URL, or 'default: <why>' for a fallback",
+            "minLength": 1,
+            "title": "Source",
+            "type": "string"
+          }
+        },
+        "required": [
+          "value",
+          "confidence",
+          "source"
+        ],
+        "title": "Sourced[Gamut]",
+        "type": "object"
+      },
+      "Sourced_Literal__linear____srgb___": {
+        "additionalProperties": false,
+        "properties": {
+          "value": {
+            "enum": [
+              "linear",
+              "srgb"
+            ],
+            "title": "Value",
+            "type": "string"
+          },
+          "confidence": {
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ],
+            "title": "Confidence",
+            "type": "string"
+          },
+          "source": {
+            "description": "URL, or 'default: <why>' for a fallback",
+            "minLength": 1,
+            "title": "Source",
+            "type": "string"
+          }
+        },
+        "required": [
+          "value",
+          "confidence",
+          "source"
+        ],
+        "title": "Sourced[Literal['linear', 'srgb']]",
+        "type": "object"
+      },
+      "Sourced_float_": {
+        "additionalProperties": false,
+        "properties": {
+          "value": {
+            "title": "Value",
+            "type": "number"
+          },
+          "confidence": {
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ],
+            "title": "Confidence",
+            "type": "string"
+          },
+          "source": {
+            "description": "URL, or 'default: <why>' for a fallback",
+            "minLength": 1,
+            "title": "Source",
+            "type": "string"
+          }
+        },
+        "required": [
+          "value",
+          "confidence",
+          "source"
+        ],
+        "title": "Sourced[float]",
+        "type": "object"
+      },
+      "Sourced_tuple_float__float__": {
+        "additionalProperties": false,
+        "properties": {
+          "value": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "title": "Value",
+            "type": "array"
+          },
+          "confidence": {
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ],
+            "title": "Confidence",
+            "type": "string"
+          },
+          "source": {
+            "description": "URL, or 'default: <why>' for a fallback",
+            "minLength": 1,
+            "title": "Source",
+            "type": "string"
+          }
+        },
+        "required": [
+          "value",
+          "confidence",
+          "source"
+        ],
+        "title": "Sourced[tuple[float, float]]",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "description": "Everything the maths needs. Built by `build`, consumed by `run`.",
+    "properties": {
+      "version": {
+        "const": 1,
+        "default": 1,
+        "title": "Version",
+        "type": "integer"
+      },
+      "scene_name": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Scene Name"
+      },
+      "lights": {
+        "additionalProperties": {
+          "$ref": "#/$defs/LightInput"
+        },
+        "title": "Lights",
+        "type": "object"
+      },
+      "passthrough": {
+        "additionalProperties": true,
+        "description": "non-light scene entities, copied unchanged",
+        "title": "Passthrough",
+        "type": "object"
+      },
+      "color_source": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Color Source"
+      },
+      "color_targets": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Color Targets",
+        "type": "array"
+      },
+      "brightness_reference": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Brightness Reference"
+      },
+      "brightness_exclude": {
+        "description": "lights left out of brightness matching; they keep their scene brightness",
+        "items": {
+          "type": "string"
+        },
+        "title": "Brightness Exclude",
+        "type": "array"
+      }
+    },
+    "required": [
+      "lights"
+    ],
+    "title": "MatchRequest",
+    "type": "object"
+  },
+  "MatchResult": {
+    "$defs": {
+      "BrightnessVariant": {
+        "properties": {
+          "target_lumens": {
+            "title": "Target Lumens",
+            "type": "number"
+          },
+          "brightness": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "title": "Brightness",
+            "type": "object"
+          },
+          "lumens": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "title": "Lumens",
+            "type": "object"
+          },
+          "entities": {
+            "additionalProperties": true,
+            "title": "Entities",
+            "type": "object"
+          }
+        },
+        "required": [
+          "target_lumens",
+          "brightness",
+          "lumens",
+          "entities"
+        ],
+        "title": "BrightnessVariant",
+        "type": "object"
+      },
+      "LightResult": {
+        "properties": {
+          "roles": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Roles",
+            "type": "array"
+          },
+          "command": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "color_mode + attribute written",
+            "title": "Command"
+          },
+          "source_xy": {
+            "anyOf": [
+              {
+                "maxItems": 2,
+                "minItems": 2,
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Source Xy"
+          },
+          "predicted_xy": {
+            "anyOf": [
+              {
+                "maxItems": 2,
+                "minItems": 2,
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Predicted Xy"
+          },
+          "delta_e": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "CIEDE2000 between source and prediction",
+            "title": "Delta E"
+          },
+          "delta_uv": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Δu'v' between source and prediction",
+            "title": "Delta Uv"
+          },
+          "gamut_clipped": {
+            "default": false,
+            "title": "Gamut Clipped",
+            "type": "boolean"
+          },
+          "relative_luminance": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Y of its colour, white = 1",
+            "title": "Relative Luminance"
+          },
+          "lumens": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Lumens"
+          },
+          "brightness": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Brightness"
+          },
+          "brightness_reachable": {
+            "default": true,
+            "title": "Brightness Reachable",
+            "type": "boolean"
+          },
+          "confidence": {
+            "default": "high",
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ],
+            "title": "Confidence",
+            "type": "string"
+          },
+          "flagged": {
+            "default": false,
+            "title": "Flagged",
+            "type": "boolean"
+          },
+          "notes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          }
+        },
+        "required": [
+          "roles"
+        ],
+        "title": "LightResult",
+        "type": "object"
+      }
+    },
+    "properties": {
+      "version": {
+        "const": 1,
+        "default": 1,
+        "title": "Version",
+        "type": "integer"
+      },
+      "scene_name": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Scene Name"
+      },
+      "lights": {
+        "additionalProperties": {
+          "$ref": "#/$defs/LightResult"
+        },
+        "title": "Lights",
+        "type": "object"
+      },
+      "decision_needed": {
+        "description": "True when a light cannot reach the reference brightness: ask cap vs lower_all",
+        "title": "Decision Needed",
+        "type": "boolean"
+      },
+      "variants": {
+        "additionalProperties": {
+          "$ref": "#/$defs/BrightnessVariant"
+        },
+        "description": "'matched' when all reachable, else 'cap' and 'lower_all'",
+        "title": "Variants",
+        "type": "object"
+      }
+    },
+    "required": [
+      "scene_name",
+      "lights",
+      "decision_needed",
+      "variants"
+    ],
+    "title": "MatchResult",
+    "type": "object"
+  }
+}

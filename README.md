@@ -100,7 +100,7 @@ toolkit scout". It refreshes the browse page, whose URL is kept in `~/.agent-too
 | `catalog/skills.yaml` | Upstream skills, pinned to a commit |
 | `catalog/mcp.yaml` | MCP servers, pinned versions, secrets as `${VAR}` |
 | `catalog/plugins.yaml` | Plugins, with their `harness` |
-| `local-skills/` | My own skills (`toolkit-scout`, `youtube-learn`), installed into skillshare as copies |
+| `local-skills/` | My own skills (`toolkit-scout`, `youtube-learn`, `home-assistant`), installed into skillshare as copies |
 | `bootstrap.sh` | Sets up a new machine end to end |
 | `scripts/apply.py` | Applies the catalog to skillshare; only removes what it installed |
 | `config/preferences.yaml` | Categories, search queries, limits: what the scout looks for |
