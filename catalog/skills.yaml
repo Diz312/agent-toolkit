@@ -97,3 +97,9 @@ skills:
   category: agentic-app-dev
   description: "Guidance for distinctive, intentional UI design: aesthetic direction, typography, and avoiding templated defaults."
   why: "Official Anthropic; covers the frontend half of full-stack apps, which nothing installed addresses. Instruction-only."
+- name: humanizer
+  repo: blader/humanizer
+  ref: a32f24407364c74c812b43c15926d638bee1e072
+  category: everyday-automation
+  description: "Rewrite AI-sounding prose so it reads like the writer: cuts staged openers, forced triads, inflated claims and filler without changing meaning."
+  why: "77k stars, 1 curated list, MIT; one instruction-only SKILL.md (audit: no HIGH/CRITICAL). Backs your plain-language, no-padding writing preference for docs and reports."
