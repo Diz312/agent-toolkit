@@ -86,7 +86,7 @@ skills:
 - name: grilling
   repo: mattpocock/skills
   path: skills/productivity/grilling
-  ref: 7739eaed7f8f3915437a8def198a6d0d7206dbc7
+  ref: 1fffdf0c54d934d4cde43044cdf7477ec5284dfd
   category: "context-engineering"
   description: "Interviews the user in rounds over a design tree of decisions, recommending an answer for each, until nothing is left assumed."
   why: "Required by grill-me; also triggers on its own for 'grill me' requests."
@@ -97,3 +97,10 @@ skills:
   category: agentic-app-dev
   description: "Guidance for distinctive, intentional UI design: aesthetic direction, typography, and avoiding templated defaults."
   why: "Official Anthropic; covers the frontend half of full-stack apps, which nothing installed addresses. Instruction-only."
+- name: writing-for-agents
+  repo: mattpocock/skills
+  path: skills/productivity/writing-for-agents
+  ref: 321658273cb1d20b76026717d027d505790106d4
+  category: context-engineering
+  description: "Reference for writing anything an agent reads: skills, AGENTS.md and CLAUDE.md, with rules for descriptions, context load and splitting skills."
+  why: "Same publisher as grilling (344k stars); instruction-only and audit-clean. Complements skill-creator, which covers testing rather than the writing itself."
