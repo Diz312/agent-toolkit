@@ -17,3 +17,12 @@ plugins:
   description: "TypeScript/JavaScript language server for Claude Code: diagnostics, go-to-definition and references."
   why: "Official Anthropic plugin; covers the JavaScript (Next.js) side of the stack, using the types Next and React ship. Needs typescript-language-server on PATH."
   source: https://github.com/anthropics/claude-plugins-official/tree/main/plugins/typescript-lsp
+- name: claude-md-management
+  harness: claude-code
+  marketplace: anthropics/claude-plugins-official
+  marketplace_name: claude-plugins-official
+  plugin: claude-md-management
+  category: context-engineering
+  description: "Audit CLAUDE.md files against the current codebase (claude-md-improver skill) and capture session learnings with /revise-claude-md."
+  why: "Official Anthropic, instruction-only (no hooks or scripts); every project here starts from a CLAUDE.md, and this keeps them current."
+  source: https://github.com/anthropics/claude-plugins-official/tree/main/plugins/claude-md-management
