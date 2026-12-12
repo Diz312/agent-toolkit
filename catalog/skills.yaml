@@ -30,21 +30,21 @@ skills:
 - name: systematic-debugging
   repo: obra/superpowers
   path: skills/systematic-debugging
-  ref: 22f0b463e7a5e579904dd6211a520321035526f7
+  ref: 522986dabe61efd8bee711a6ffe30df679cf6195
   category: agentic-app-dev
   description: "Root-cause-first debugging process instead of guess-and-patch."
   why: "Superpowers; reduces thrash on hard bugs."
 - name: writing-plans
   repo: obra/superpowers
   path: skills/writing-plans
-  ref: 8ca22dba9a94f28898bbce59f2537ff4d87c747d
+  ref: 522986dabe61efd8bee711a6ffe30df679cf6195
   category: agentic-app-dev
   description: "Turn a spec into a detailed, testable implementation plan."
   why: "Superpowers; pairs with executing-plans."
 - name: executing-plans
   repo: obra/superpowers
   path: skills/executing-plans
-  ref: 22f0b463e7a5e579904dd6211a520321035526f7
+  ref: 522986dabe61efd8bee711a6ffe30df679cf6195
   category: agentic-app-dev
   description: "Execute a written plan in reviewed batches with checkpoints."
   why: "Superpowers; pairs with writing-plans."
@@ -58,7 +58,7 @@ skills:
 - name: requesting-code-review
   repo: obra/superpowers
   path: skills/requesting-code-review
-  ref: bb92a77741419a4ab5f06e711a283343f1ada0c3
+  ref: 522986dabe61efd8bee711a6ffe30df679cf6195
   category: agentic-app-dev
   description: "Prepare and request a focused code review of agent changes."
   why: "Superpowers; review loop."
@@ -72,7 +72,7 @@ skills:
 - name: using-git-worktrees
   repo: obra/superpowers
   path: skills/using-git-worktrees
-  ref: bc868020bbcec32bbaf9d6b51fa0538dba0b487f
+  ref: 522986dabe61efd8bee711a6ffe30df679cf6195
   category: agentic-app-dev
   description: "Isolate feature work in git worktrees with safety checks."
   why: "Superpowers; supports parallel agent work."
