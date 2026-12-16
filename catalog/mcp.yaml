@@ -31,3 +31,11 @@ mcp:
   transport: stdio
   command: npx
   args: [-y, "@playwright/mcp@0.0.85"]
+- name: chrome-devtools
+  category: agentic-app-dev
+  description: "Chrome DevTools for agents: performance traces, network and console inspection, Lighthouse-style audits and DOM debugging in a live Chrome."
+  why: "From Google's Chrome DevTools team, in the MCP registry (63k stars, Apache-2.0). Adds the frontend debugging and profiling Playwright lacks. Pinned with usage statistics and CrUX lookups off and a throwaway profile (--isolated)."
+  source: https://github.com/ChromeDevTools/chrome-devtools-mcp
+  transport: stdio
+  command: npx
+  args: [-y, chrome-devtools-mcp@1.16.0, --isolated=true, --usage-statistics=false, --performance-crux=false]
