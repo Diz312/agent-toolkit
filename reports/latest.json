@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-11T13:04:59Z",
-  "summary": "No new additions today: the new finds (impeccable, ui-ux-pro-max, floorplan) overlap installed skills and went to watch. One update: REA MCP 6.9.0 -> 7.1.0, which supersedes the REA bumps in open PRs #16 and #24. 17 scout PRs are open; their pending items were not re-proposed.",
-  "pr_url": "https://github.com/Diz312/agent-toolkit/pull/25",
+  "generated_at": "2026-12-12T13:10:00Z",
+  "summary": "No new additions today; the one new relevant find (agents-best-practices) went to watch. Six updates: five superpowers skills move to the v7.1.0 release, and the Playwright MCP moves to 0.0.87.",
+  "pr_url": "https://github.com/Diz312/agent-toolkit/pull/26",
   "candidates": [
     {
       "kind": "skill",
@@ -327,6 +327,20 @@
     },
     {
       "kind": "skill",
+      "name": "agents-best-practices",
+      "url": "https://github.com/DenisSergeevitch/agents-best-practices",
+      "repo": "DenisSergeevitch/agents-best-practices",
+      "category": "agentic-app-dev",
+      "description": "Provider-neutral reference skill for designing, auditing and debugging agent harnesses (loops, tools, permissions, memory, evals).",
+      "stars": 2460,
+      "pushed_at": "2026-10-19T00:12:05Z",
+      "official": false,
+      "score": 63,
+      "verdict": "watch",
+      "reason": "Good fit and markdown-only, but its SKILL.md tells the agent to check upstream each task and fast-forward its installed copy, which works around the pinned, reviewed catalog. Revisit if that section becomes opt-in."
+    },
+    {
+      "kind": "skill",
       "name": "floorplan",
       "url": "https://github.com/haydenschmitty/floorplan",
       "repo": "haydenschmitty/floorplan",
@@ -506,29 +520,78 @@
       "score": 55,
       "verdict": "rejected",
       "reason": "Product-education nudges, not developer tools; would add noise to coding sessions."
+    },
+    {
+      "kind": "skill",
+      "name": "tirith",
+      "url": "https://github.com/sheeki03/tirith",
+      "repo": "sheeki03/tirith",
+      "category": "agentic-app-dev",
+      "description": "Terminal security analysis that checks shell commands for supply-chain attacks.",
+      "stars": 2792,
+      "pushed_at": "",
+      "official": false,
+      "score": 50,
+      "verdict": "rejected",
+      "reason": "Depends on a separate terminal security binary and shell hooks; outside what a catalog skill should install."
+    },
+    {
+      "kind": "skill",
+      "name": "tech-debt-skill",
+      "url": "https://github.com/ksimback/tech-debt-skill",
+      "repo": "ksimback/tech-debt-skill",
+      "category": "agentic-app-dev",
+      "description": "User-invoked tech-debt and architecture audit that writes TECH_DEBT_AUDIT.md.",
+      "stars": 650,
+      "pushed_at": "",
+      "official": false,
+      "score": 45,
+      "verdict": "rejected",
+      "reason": "Small and overlaps /code-review, /simplify and the superpowers review skills."
     }
   ],
   "updates": [
     {
-      "name": "rea",
-      "current_ref": "6.9.0",
-      "latest_ref": "7.1.0",
-      "compare_url": "https://github.com/morluto/rea/compare/rea-agents-6.9.0...rea-agents-7.1.0",
-      "reason": "Large results return summaries with pageable Evidence, clearer retry errors, more firmware/.NET/offline formats. Breaking since 7.0.0: detail-aware tools return a summary by default (pass detail: \"complete\")."
+      "name": "systematic-debugging",
+      "current_ref": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "latest_ref": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "compare_url": "https://github.com/obra/superpowers/compare/22f0b463e7a5e579904dd6211a520321035526f7...522986dabe61efd8bee711a6ffe30df679cf6195",
+      "reason": "superpowers v7.1.0: Cross-reference fix and safer temp-dir prefix check in an example."
     },
     {
-      "name": "playwright",
+      "name": "writing-plans",
+      "current_ref": "8ca22dba9a94f28898bbce59f2537ff4d87c747d",
+      "latest_ref": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "compare_url": "https://github.com/obra/superpowers/compare/8ca22dba9a94f28898bbce59f2537ff4d87c747d...522986dabe61efd8bee711a6ffe30df679cf6195",
+      "reason": "superpowers v7.1.0: Template wording: drops line ranges and the conventional-commit prefix in examples."
+    },
+    {
+      "name": "executing-plans",
+      "current_ref": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "latest_ref": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "compare_url": "https://github.com/obra/superpowers/compare/22f0b463e7a5e579904dd6211a520321035526f7...522986dabe61efd8bee711a6ffe30df679cf6195",
+      "reason": "superpowers v7.1.0: Branches off main before the first edit unless told otherwise; scripts run via bash and log exit status. Pre-existing HIGH audit finding (link to sibling requesting-code-review) is unchanged."
+    },
+    {
+      "name": "requesting-code-review",
+      "current_ref": "bb92a77741419a4ab5f06e711a283343f1ada0c3",
+      "latest_ref": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "compare_url": "https://github.com/obra/superpowers/compare/bb92a77741419a4ab5f06e711a283343f1ada0c3...522986dabe61efd8bee711a6ffe30df679cf6195",
+      "reason": "superpowers v7.1.0: Drops the per-task mandate (plan executors review per task already) and the long example."
+    },
+    {
+      "name": "using-git-worktrees",
+      "current_ref": "bc868020bbcec32bbaf9d6b51fa0538dba0b487f",
+      "latest_ref": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "compare_url": "https://github.com/obra/superpowers/compare/bc868020bbcec32bbaf9d6b51fa0538dba0b487f...522986dabe61efd8bee711a6ffe30df679cf6195",
+      "reason": "superpowers v7.1.0: Records the start commit and checks a native worktree starts from it; tighter ignore check; poetry only when the project uses it."
+    },
+    {
+      "name": "playwright (mcp)",
       "current_ref": "0.0.85",
       "latest_ref": "0.0.87",
       "compare_url": "https://github.com/microsoft/playwright-mcp/releases/tag/v0.0.87",
-      "reason": "Not bumped here: 0.0.86 is pending in PR #24 and 0.0.87 was published 14 hours before this run; next run can take it."
-    },
-    {
-      "name": "grilling",
-      "current_ref": "7739eaed7f8f3915437a8def198a6d0d7206dbc7",
-      "latest_ref": "1fffdf0c54d934d4cde43044cdf7477ec5284dfd",
-      "compare_url": "https://github.com/mattpocock/skills/compare/7739eaed7f8f3915437a8def198a6d0d7206dbc7...1fffdf0c54d934d4cde43044cdf7477ec5284dfd",
-      "reason": "Not bumped here: already pending in PRs #23 and #24."
+      "reason": "Snapshot change summaries, richer browser_route, dialog fixes; browsers no longer exposed to the Playwright dashboard unless --bind. Supersedes the 0.0.86 bump in #24."
     }
   ]
 }
