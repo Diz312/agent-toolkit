@@ -48,6 +48,13 @@ skills:
   category: agentic-app-dev
   description: "Execute a written plan in reviewed batches with checkpoints."
   why: "Superpowers; pairs with writing-plans."
+- name: subagent-driven-development
+  repo: obra/superpowers
+  path: skills/subagent-driven-development
+  ref: 522986dabe61efd8bee711a6ffe30df679cf6195
+  category: agentic-app-dev
+  description: "Execute a plan with a fresh subagent per task, a review after each, and a whole-branch review at the end."
+  why: "Superpowers; executing-plans runs this skill's scripts, so it needs it installed. Keep both on the same ref."
 - name: verification-before-completion
   repo: obra/superpowers
   path: skills/verification-before-completion
