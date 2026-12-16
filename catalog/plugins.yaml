@@ -17,3 +17,12 @@ plugins:
   description: "TypeScript/JavaScript language server for Claude Code: diagnostics, go-to-definition and references."
   why: "Official Anthropic plugin; covers the JavaScript (Next.js) side of the stack, using the types Next and React ship. Needs typescript-language-server on PATH."
   source: https://github.com/anthropics/claude-plugins-official/tree/main/plugins/typescript-lsp
+- name: agent-sdk-dev
+  harness: claude-code
+  marketplace: anthropics/claude-plugins-official
+  marketplace_name: claude-plugins-official
+  plugin: agent-sdk-dev
+  category: agentic-app-dev
+  description: "Claude Agent SDK kit: /new-sdk-app scaffolds a Python or TypeScript agent app, plus verifier agents that check SDK usage against the docs."
+  why: "Official Anthropic; the only installed item aimed at building agents on the Claude Agent SDK. Instruction-only (1 command, 2 agents), audit clean."
+  source: https://github.com/anthropics/claude-plugins-official/tree/main/plugins/agent-sdk-dev
