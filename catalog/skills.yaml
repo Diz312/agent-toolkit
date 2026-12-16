@@ -20,6 +20,27 @@ skills:
   category: agentic-app-dev
   description: "Test local web apps with Playwright: run servers, drive the UI, capture screenshots and logs."
   why: "Official Anthropic; closes the build-then-verify loop for full-stack apps."
+- name: react-best-practices
+  repo: vercel-labs/agent-skills
+  path: skills/react-best-practices
+  ref: 18e8440f8e9eebe072fe1617bf19af957e942a97
+  category: agentic-app-dev
+  description: "70 prioritized React and Next.js performance rules: request waterfalls, bundle size, server rendering, re-renders."
+  why: "Vercel's own guidance for the Next.js side of the stack; frontend-design covers looks, nothing installed covers performance. Instruction-only, MIT."
+- name: supabase-postgres-best-practices
+  repo: supabase/agent-skills
+  path: skills/supabase-postgres-best-practices
+  ref: 1207767388a0ffb55f21fb4e6988fee96942431d
+  category: agentic-app-dev
+  description: "Postgres rules for schema design, migrations, indexes, row-level security, locking and slow queries, with before/after SQL."
+  why: "Official Supabase, works for Postgres running anywhere; supports the SQLite to PostgreSQL path and fills the empty database slot. Instruction-only, MIT."
+- name: property-based-testing
+  repo: trailofbits/skills
+  path: plugins/property-based-testing/skills/property-based-testing
+  ref: 123037ec8aed26f0d86327cc39137ee5043e5deb
+  category: agentic-app-dev
+  description: "Write, review and debug property-based tests with Hypothesis, fast-check and similar libraries."
+  why: "From security firm Trail of Bits (2 curated lists); complements test-driven-development by covering whole input ranges. Instruction-only, CC-BY-SA-4.0."
 - name: test-driven-development
   repo: obra/superpowers
   path: skills/test-driven-development
