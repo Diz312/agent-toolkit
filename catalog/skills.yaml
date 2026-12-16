@@ -97,3 +97,72 @@ skills:
   category: agentic-app-dev
   description: "Guidance for distinctive, intentional UI design: aesthetic direction, typography, and avoiding templated defaults."
   why: "Official Anthropic; covers the frontend half of full-stack apps, which nothing installed addresses. Instruction-only."
+- name: react-best-practices
+  repo: vercel-labs/agent-skills
+  path: skills/react-best-practices
+  ref: 18e8440f8e9eebe072fe1617bf19af957e942a97
+  category: agentic-app-dev
+  description: "70 prioritized React and Next.js performance rules: request waterfalls, bundle size, server rendering, re-renders."
+  why: "Vercel's own guidance for the Next.js side of the stack; frontend-design covers looks, nothing installed covers performance. Instruction-only, MIT."
+- name: supabase-postgres-best-practices
+  repo: supabase/agent-skills
+  path: skills/supabase-postgres-best-practices
+  ref: 1207767388a0ffb55f21fb4e6988fee96942431d
+  category: agentic-app-dev
+  description: "Postgres rules for schema design, migrations, indexes, row-level security, locking and slow queries, with before/after SQL."
+  why: "Official Supabase, works for Postgres running anywhere; supports the SQLite to PostgreSQL path and fills the empty database slot. Instruction-only, MIT."
+- name: fastapi
+  repo: fastapi/fastapi
+  path: fastapi/.agents/skills/fastapi
+  ref: b0a616d9fa301a50bf5809c64f97e5f2d6ae941d
+  category: agentic-app-dev
+  description: "Official FastAPI skill: current idioms for Annotated dependencies, response models, SSE/streaming, body limits, OpenTelemetry and the fastapi CLI."
+  why: "From the FastAPI maintainers (105k stars, MIT), pinned to the 0.165.0 release content; the backend half of the stack that nothing installed covers. Instruction-only, audit 10 LOW (doc links). Mentions ty and FastAPI Cloud only when available or asked; mypy rule still applies."
+- name: pydantic
+  repo: pydantic/skills
+  path: skills/pydantic
+  ref: 8d674a16cf5a89c49f40e8502a870f3701b9b5a3
+  category: agentic-app-dev
+  description: "Pydantic v2 modeling: constraints, validators, discriminated unions, generics and serialization, plus when not to use Pydantic."
+  why: "From the Pydantic team (also in Anthropic's plugin marketplace); covers the data layer of the FastAPI/uv/mypy Python stack. Single SKILL.md, audit shows only LOW external-link notes."
+- name: writing-for-agents
+  repo: mattpocock/skills
+  path: skills/productivity/writing-for-agents
+  ref: 321658273cb1d20b76026717d027d505790106d4
+  category: context-engineering
+  description: "Reference for writing anything an agent reads: skills, AGENTS.md and CLAUDE.md, with rules for descriptions, context load and splitting skills."
+  why: "Same publisher as grilling (344k stars); instruction-only and audit-clean. Complements skill-creator, which covers testing rather than the writing itself."
+- name: humanizer
+  repo: blader/humanizer
+  ref: a32f24407364c74c812b43c15926d638bee1e072
+  category: everyday-automation
+  description: "Rewrite AI-sounding prose so it reads like the writer: cuts staged openers, forced triads, inflated claims and filler without changing meaning."
+  why: "77k stars, 1 curated list, MIT; one instruction-only SKILL.md (audit: no HIGH/CRITICAL). Backs your plain-language, no-padding writing preference for docs and reports."
+- name: domain-modeling
+  repo: mattpocock/skills
+  path: skills/engineering/domain-modeling
+  ref: 2b7ab8c9471fad3fca0a9c0c9e1f52153408172b
+  category: context-engineering
+  description: "Builds a project's shared language as you design: challenges fuzzy terms, keeps GLOSSARY.md current, and writes ADRs in docs/adr/ only for hard-to-reverse trade-offs."
+  why: "Same repo as the installed grill-me/grilling; turns the 'document decisions as you make them' rule into a habit and gives agents a glossary to read. Instruction-only, audit clean."
+- name: context-optimization
+  repo: muratcankoylan/Agent-Skills-for-Context-Engineering
+  path: skills/context-optimization
+  ref: 7638f30c4b59b09fcebe915fda4b5bd1e3999d35
+  category: context-engineering
+  description: "Context budgeting, observation masking, KV-cache-friendly prefixes, partitioning and compaction for agent apps."
+  why: "First installed skill aimed at token and context budgets in the apps you build. MIT; audit clean, local helper script only."
+- name: tool-design
+  repo: muratcankoylan/Agent-Skills-for-Context-Engineering
+  path: skills/tool-design
+  ref: 8fc51c7cbaf90e26c0df9ec72da2f6ab3060f278
+  category: agentic-app-dev
+  description: "Design agent-facing tools: routable descriptions, schemas, response formats, error recovery, and tool-set consolidation."
+  why: "Fills the interface layer mcp-builder skips (what makes a tool usable by an agent). MIT, 18k stars, VoltAgent list; audit clean, local helper script only."
+- name: multi-agent-patterns
+  repo: muratcankoylan/Agent-Skills-for-Context-Engineering
+  path: skills/multi-agent-patterns
+  ref: 8fc51c7cbaf90e26c0df9ec72da2f6ab3060f278
+  category: agentic-app-dev
+  description: "Choose and design multi-agent architectures: supervisor, swarm, handoffs, context isolation, and when not to split."
+  why: "Covers multi-agent orchestration, a core agentic-app-dev need nothing installed addresses. MIT; audit LOW only (reference links)."
