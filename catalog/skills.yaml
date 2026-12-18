@@ -93,7 +93,7 @@ skills:
 - name: grilling
   repo: mattpocock/skills
   path: skills/productivity/grilling
-  ref: 7739eaed7f8f3915437a8def198a6d0d7206dbc7
+  ref: 1fffdf0c54d934d4cde43044cdf7477ec5284dfd
   category: "context-engineering"
   description: "Interviews the user in rounds over a design tree of decisions, recommending an answer for each, until nothing is left assumed."
   why: "Required by grill-me; also triggers on its own for 'grill me' requests."
@@ -121,10 +121,10 @@ skills:
 - name: fastapi
   repo: fastapi/fastapi
   path: fastapi/.agents/skills/fastapi
-  ref: b0a616d9fa301a50bf5809c64f97e5f2d6ae941d
+  ref: deddb98ff24b5123941711ccd0612137c3638d5a
   category: agentic-app-dev
   description: "Official FastAPI skill: current idioms for Annotated dependencies, response models, SSE/streaming, body limits, OpenTelemetry and the fastapi CLI."
-  why: "From the FastAPI maintainers (105k stars, MIT), pinned to the 0.165.0 release content; the backend half of the stack that nothing installed covers. Instruction-only, audit 10 LOW (doc links). Mentions ty and FastAPI Cloud only when available or asked; mypy rule still applies."
+  why: "From the FastAPI maintainers (105k stars, MIT), pinned to the 0.168.0 release content; the backend half of the stack that nothing installed covers. Instruction-only, audit 10 LOW (doc links). Mentions ty and FastAPI Cloud only when available or asked; mypy rule still applies."
 - name: pydantic
   repo: pydantic/skills
   path: skills/pydantic
@@ -148,14 +148,14 @@ skills:
 - name: domain-modeling
   repo: mattpocock/skills
   path: skills/engineering/domain-modeling
-  ref: 2b7ab8c9471fad3fca0a9c0c9e1f52153408172b
+  ref: de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e
   category: context-engineering
   description: "Builds a project's shared language as you design: challenges fuzzy terms, keeps GLOSSARY.md current, and writes ADRs in docs/adr/ only for hard-to-reverse trade-offs."
   why: "Same repo as the installed grill-me/grilling; turns the 'document decisions as you make them' rule into a habit and gives agents a glossary to read. Instruction-only, audit clean."
 - name: context-optimization
   repo: muratcankoylan/Agent-Skills-for-Context-Engineering
   path: skills/context-optimization
-  ref: 7638f30c4b59b09fcebe915fda4b5bd1e3999d35
+  ref: 8d56d0ed9c890da3df096bdad72f318b2cb25be2
   category: context-engineering
   description: "Context budgeting, observation masking, KV-cache-friendly prefixes, partitioning and compaction for agent apps."
   why: "First installed skill aimed at token and context budgets in the apps you build. MIT; audit clean, local helper script only."
