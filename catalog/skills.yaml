@@ -173,3 +173,17 @@ skills:
   category: agentic-app-dev
   description: "Choose and design multi-agent architectures: supervisor, swarm, handoffs, context isolation, and when not to split."
   why: "Covers multi-agent orchestration, a core agentic-app-dev need nothing installed addresses. MIT; audit LOW only (reference links)."
+- name: codebase-design
+  repo: mattpocock/skills
+  path: skills/engineering/codebase-design
+  ref: 7739eaed7f8f3915437a8def198a6d0d7206dbc7
+  category: agentic-app-dev
+  description: "Shared vocabulary for designing deep modules: small interfaces, where to put seams, and testing through the interface."
+  why: "Design counterpart to the installed domain-modeling, same publisher; its 'one adapter is a hypothetical seam' rule backs simplicity over abstraction. Instruction-only, audit clean, MIT."
+- name: security-threat-model
+  repo: openai/skills
+  path: skills/.curated/security-threat-model
+  ref: 5c8f1e26803bcfaffeceef1e7accbcf7e388417a
+  category: agentic-app-dev
+  description: "Threat-model a repo on request: trust boundaries, assets, abuse paths and mitigations, each tied to evidence in the code, written to a Markdown file."
+  why: "Official OpenAI, Apache-2.0; no installed catalog skill covers security. Runs only when asked, checks assumptions with you before the report. Instruction-only, audit clean."
