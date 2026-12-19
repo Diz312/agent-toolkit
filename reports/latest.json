@@ -1,8 +1,78 @@
 {
-  "generated_at": "2026-12-12T13:10:00Z",
-  "summary": "No new additions today; the one new relevant find (agents-best-practices) went to watch. Six updates: five superpowers skills move to the v7.1.0 release, and the Playwright MCP moves to 0.0.87.",
-  "pr_url": "https://github.com/Diz312/agent-toolkit/pull/26",
+  "generated_at": "2026-12-19T13:09:35Z",
+  "summary": "One new skill proposed: retro, a manual session retrospective from the publisher of five installed skills. No pins move; fastapi, humanizer and REA 7.2.0 stay held.",
+  "pr_url": "https://github.com/Diz312/agent-toolkit/pull/34",
   "candidates": [
+    {
+      "kind": "skill",
+      "name": "retro",
+      "url": "https://github.com/mattpocock/skills/tree/HEAD/skills/engineering/retro",
+      "repo": "mattpocock/skills",
+      "category": "context-engineering",
+      "description": "Session retrospective that suggests fixes to steering files, checks and review rules.",
+      "stars": 352628,
+      "pushed_at": "2026-12-19T08:55:17Z",
+      "official": false,
+      "score": 77,
+      "verdict": "proposed",
+      "reason": "Instruction-only, manual-only (disable-model-invocation), skillshare audit clean at b6bfc4e. Uses installed writing-for-agents. Reads local session logs only when you run it."
+    },
+    {
+      "kind": "skill",
+      "name": "improve-codebase-architecture",
+      "url": "https://github.com/mattpocock/skills/tree/HEAD/skills/engineering/improve-codebase-architecture",
+      "repo": "mattpocock/skills",
+      "category": "agentic-app-dev",
+      "description": "Scans for shallow modules and writes an HTML report of deepening refactors.",
+      "stars": 352628,
+      "pushed_at": "2026-12-19T08:55:17Z",
+      "official": false,
+      "score": 72,
+      "verdict": "watch",
+      "reason": "Needs codebase-design (pending in PR #31) and starts a sub-agent. Revisit once codebase-design is merged."
+    },
+    {
+      "kind": "skill",
+      "name": "to-spec / to-tickets / implement",
+      "url": "https://github.com/mattpocock/skills/tree/HEAD/skills/engineering",
+      "repo": "mattpocock/skills",
+      "category": "agentic-app-dev",
+      "description": "Spec-to-tickets-to-implementation pipeline published to an issue tracker.",
+      "stars": 352628,
+      "pushed_at": "2026-12-19T08:55:17Z",
+      "official": false,
+      "score": 66,
+      "verdict": "watch",
+      "reason": "Needs setup-matt-pocock-skills tracker and label config first; overlaps writing-plans/executing-plans. Worth a look if you want GitHub issues as the plan store."
+    },
+    {
+      "kind": "skill",
+      "name": "git-guardrails-claude-code",
+      "url": "https://github.com/mattpocock/skills/tree/HEAD/skills/misc/git-guardrails-claude-code",
+      "repo": "mattpocock/skills",
+      "category": "agentic-app-dev",
+      "description": "Installs a PreToolUse hook that blocks git push, reset --hard, clean -f, branch -D.",
+      "stars": 352628,
+      "pushed_at": "2026-12-19T08:55:17Z",
+      "official": false,
+      "score": 60,
+      "verdict": "watch",
+      "reason": "Claude Code only, and it edits settings.json hooks. Claude Code permission rules already cover this; also blocks git push, which scout runs need."
+    },
+    {
+      "kind": "skill",
+      "name": "wizard",
+      "url": "https://github.com/mattpocock/skills/tree/HEAD/skills/engineering/wizard",
+      "repo": "mattpocock/skills",
+      "category": "everyday-automation",
+      "description": "Generates a bash wizard that walks a human through manual setup steps and writes .env/gh secrets.",
+      "stars": 352628,
+      "pushed_at": "2026-12-19T08:55:17Z",
+      "official": false,
+      "score": 58,
+      "verdict": "watch",
+      "reason": "Useful for new-project secret setup; ships a 10 KB template.sh that writes .env and GitHub secrets. Not audited yet; review before proposing."
+    },
     {
       "kind": "skill",
       "name": "claude-api",
@@ -102,20 +172,6 @@
       "reason": "MIT code-intelligence graph; overlaps GitNexus. Keep as a fallback."
     },
     {
-      "kind": "skill",
-      "name": "writing-for-agents",
-      "url": "https://github.com/mattpocock/skills/tree/HEAD/skills/productivity/writing-for-agents",
-      "repo": "mattpocock/skills",
-      "category": "context-engineering",
-      "description": "Reference for writing skills, AGENTS.md and CLAUDE.md: context pointers, context vs cognitive load, splitting skills.",
-      "stars": 344104,
-      "pushed_at": "2026-12-10T09:16:14Z",
-      "official": false,
-      "score": 82,
-      "verdict": "watch",
-      "reason": "Pending in open PR #24 (not re-proposed). Instruction-only, skillshare audit clean, same publisher as installed grilling. Fills the writing gap next to skill-creator (which tests and tunes)."
-    },
-    {
       "kind": "mcp",
       "name": "graphify",
       "url": "https://github.com/Graphify-Labs/graphify",
@@ -142,20 +198,6 @@
       "score": 80,
       "verdict": "watch",
       "reason": "Strong engineering skills; overlaps superpowers. Revisit after a week with superpowers."
-    },
-    {
-      "kind": "skill",
-      "name": "context-engineering skills",
-      "url": "https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering",
-      "repo": "muratcankoylan/Agent-Skills-for-Context-Engineering",
-      "category": "context-engineering",
-      "description": "Skills for context engineering and multi-agent design.",
-      "stars": 18513,
-      "pushed_at": "2026-11-27T00:05:25Z",
-      "official": false,
-      "score": 80,
-      "verdict": "watch",
-      "reason": "Focused context-engineering collection (MIT, 1 curated list); review individual skills next run."
     },
     {
       "kind": "skill",
@@ -369,6 +411,34 @@
     },
     {
       "kind": "skill",
+      "name": "wait-what",
+      "url": "https://github.com/mattpocock/skills/tree/HEAD/skills/productivity/wait-what",
+      "repo": "mattpocock/skills",
+      "category": "context-engineering",
+      "description": "One-line prompt asking the agent to re-pitch its last message in simplified English.",
+      "stars": 352628,
+      "pushed_at": "2026-12-19T08:55:17Z",
+      "official": false,
+      "score": 40,
+      "verdict": "rejected",
+      "reason": "Too small to earn a slot; global CLAUDE.md already asks for plain, direct answers."
+    },
+    {
+      "kind": "skill",
+      "name": "agency-agents",
+      "url": "https://github.com/msitarzewski/agency-agents",
+      "repo": "msitarzewski/agency-agents",
+      "category": "agentic-app-dev",
+      "description": "Large collection of role-play subagent definitions.",
+      "stars": 176890,
+      "pushed_at": "2026-12-03T00:00:00Z",
+      "official": false,
+      "score": 55,
+      "verdict": "rejected",
+      "reason": "Subagent personas, not skills; overlaps superpowers and the built-in agents."
+    },
+    {
+      "kind": "skill",
       "name": "security-audit",
       "url": "https://github.com/cloudflare/security-audit-skill",
       "repo": "cloudflare/security-audit-skill",
@@ -552,46 +622,25 @@
   ],
   "updates": [
     {
-      "name": "systematic-debugging",
-      "current_ref": "22f0b463e7a5e579904dd6211a520321035526f7",
-      "latest_ref": "522986dabe61efd8bee711a6ffe30df679cf6195",
-      "compare_url": "https://github.com/obra/superpowers/compare/22f0b463e7a5e579904dd6211a520321035526f7...522986dabe61efd8bee711a6ffe30df679cf6195",
-      "reason": "superpowers v7.1.0: Cross-reference fix and safer temp-dir prefix check in an example."
+      "name": "fastapi",
+      "current_ref": "deddb98ff24b5123941711ccd0612137c3638d5a",
+      "latest_ref": "7fbe3b6092436b61ea4bac2d3e5dd7948d27b35c",
+      "compare_url": "https://github.com/fastapi/fastapi/compare/deddb98ff24b5123941711ccd0612137c3638d5a...7fbe3b6092436b61ea4bac2d3e5dd7948d27b35c",
+      "reason": "Held (unchanged since 12-18): rewrite names FastAPI Cloud unconditionally and recommends ty. Waiting on your call."
     },
     {
-      "name": "writing-plans",
-      "current_ref": "8ca22dba9a94f28898bbce59f2537ff4d87c747d",
-      "latest_ref": "522986dabe61efd8bee711a6ffe30df679cf6195",
-      "compare_url": "https://github.com/obra/superpowers/compare/8ca22dba9a94f28898bbce59f2537ff4d87c747d...522986dabe61efd8bee711a6ffe30df679cf6195",
-      "reason": "superpowers v7.1.0: Template wording: drops line ranges and the conventional-commit prefix in examples."
+      "name": "humanizer",
+      "current_ref": "a32f24407364c74c812b43c15926d638bee1e072",
+      "latest_ref": "a7d8ee075f06e624024beac0d4485b179a5e16ab",
+      "compare_url": "https://github.com/blader/humanizer/compare/a32f24407364c74c812b43c15926d638bee1e072...a7d8ee075f06e624024beac0d4485b179a5e16ab",
+      "reason": "Held: 5.0.0 lets the agent add facts not in the draft, against source-only editing."
     },
     {
-      "name": "executing-plans",
-      "current_ref": "22f0b463e7a5e579904dd6211a520321035526f7",
-      "latest_ref": "522986dabe61efd8bee711a6ffe30df679cf6195",
-      "compare_url": "https://github.com/obra/superpowers/compare/22f0b463e7a5e579904dd6211a520321035526f7...522986dabe61efd8bee711a6ffe30df679cf6195",
-      "reason": "superpowers v7.1.0: Branches off main before the first edit unless told otherwise; scripts run via bash and log exit status. Pre-existing HIGH audit finding (link to sibling requesting-code-review) is unchanged."
-    },
-    {
-      "name": "requesting-code-review",
-      "current_ref": "bb92a77741419a4ab5f06e711a283343f1ada0c3",
-      "latest_ref": "522986dabe61efd8bee711a6ffe30df679cf6195",
-      "compare_url": "https://github.com/obra/superpowers/compare/bb92a77741419a4ab5f06e711a283343f1ada0c3...522986dabe61efd8bee711a6ffe30df679cf6195",
-      "reason": "superpowers v7.1.0: Drops the per-task mandate (plan executors review per task already) and the long example."
-    },
-    {
-      "name": "using-git-worktrees",
-      "current_ref": "bc868020bbcec32bbaf9d6b51fa0538dba0b487f",
-      "latest_ref": "522986dabe61efd8bee711a6ffe30df679cf6195",
-      "compare_url": "https://github.com/obra/superpowers/compare/bc868020bbcec32bbaf9d6b51fa0538dba0b487f...522986dabe61efd8bee711a6ffe30df679cf6195",
-      "reason": "superpowers v7.1.0: Records the start commit and checks a native worktree starts from it; tighter ignore check; poetry only when the project uses it."
-    },
-    {
-      "name": "playwright (mcp)",
-      "current_ref": "0.0.85",
-      "latest_ref": "0.0.87",
-      "compare_url": "https://github.com/microsoft/playwright-mcp/releases/tag/v0.0.87",
-      "reason": "Snapshot change summaries, richer browser_route, dialog fixes; browsers no longer exposed to the Playwright dashboard unless --bind. Supersedes the 0.0.86 bump in #24."
+      "name": "rea (mcp)",
+      "current_ref": "7.1.0",
+      "latest_ref": "7.2.0",
+      "compare_url": "https://github.com/morluto/rea/releases/tag/rea-agents-7.2.0",
+      "reason": "Held: a 32-bit ARM Ghidra regression in 7.2.0 (#20561) was fixed after release; wait for 7.2.1."
     }
   ]
 }

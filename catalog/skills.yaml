@@ -173,3 +173,10 @@ skills:
   category: agentic-app-dev
   description: "Choose and design multi-agent architectures: supervisor, swarm, handoffs, context isolation, and when not to split."
   why: "Covers multi-agent orchestration, a core agentic-app-dev need nothing installed addresses. MIT; audit LOW only (reference links)."
+- name: retro
+  repo: mattpocock/skills
+  path: skills/engineering/retro
+  ref: b6bfc4e8dc8520259ea3f8a396e37a36bc85deb6
+  category: context-engineering
+  description: "Manual /retro after a coding session: reads that session and suggests fixes to steering files, checks, review rules and tooling, ordered by severity."
+  why: "Same repo as five installed skills; it calls the installed writing-for-agents and turns 'document decisions as you make them' into a repeatable review. Instruction-only, manual-only, audit clean."
